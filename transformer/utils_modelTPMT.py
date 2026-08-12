@@ -16,6 +16,11 @@ from typing import Optional
 # _____________________________INPUT EMBEDDING_________________________________
 
 
+def identity(x):
+    return x
+
+
+
 class ParticleEmbedding(nn.Module):
     """
     ParticleEmbedding allows to convert the original sentence (event) into words 
@@ -179,33 +184,41 @@ class FeedForwardBlock(nn.Module):
 #____________________________RESIDUAL CONNECTION_______________________________
 
 
-# between the Add&Norm and the previous layer 
+# between the Add&Norm and the previous layer
 class ResidualConnection(nn.Module):
-    
+
         """
         Output from the first Add&Norm is taken from the FF, pass through the second
         Add&Norm and then is combined with this output. 
         ResidualConnection is the layer that manages this skip connection 
-    
         """
-    
+
         # Constructor
         def __init__(self, dropout: float) -> None:
             super().__init__()
             self.dropout = nn.Dropout(dropout) 
             self.norm = LayerNormalization()
-    
+
         def forward(self, x, sublayer): # sublayer: previous layer 
             return x + self.dropout(sublayer(self.norm(x)))
 
 
+#class ResidualConnection(nn.Module):
+#    def __init__(self, sublayer: nn.Module, dropout: float) -> None:
+#        super().__init__()
+#        self.sublayer = sublayer
+#        self.dropout = nn.Dropout(dropout)
+#        self.norm = LayerNormalization()
+
+#    def forward(self, x):
+#        return x + self.dropout(self.sublayer(self.norm(x)))
 
 #________________________________ENCODER_______________________________________
 
 
 
 class EncoderBlock(nn.Module):
-    
+
     """
     All the previous layers are combined in the encoder block, repeated N times
     the output of the previous is sent to the next one
@@ -235,12 +248,61 @@ class EncoderBlock(nn.Module):
             x, attn_weights = self.self_attention_block(x, x, x, key_padding_mask = padding_mask, attn_mask = interaction_mask, average_attn_weights = False)
         else:
             x, attn_weights = self.self_attention_block(x, x, x, key_padding_mask = padding_mask, average_attn_weights = False)
-        x = self.residual_connections[0](x, lambda x: x)  # Pass only attention layer's output (without weights)
+        x = self.residual_connections[0](x, identity)  # Pass only attention layer's output (without weights)
         x = self.residual_connections[1](x, self.feed_forward_block)
         return x, attn_weights
-    
-    
-    
+
+
+#class EncoderBlock(nn.Module):
+#
+#    def __init__(self, feed_forward_block, d_model: int, h: int, dropout: float):
+#        super().__init__()
+
+#        self.self_attention_block = nn.MultiheadAttention(
+#            d_model, h, dropout, batch_first=True
+#        )
+#
+#        self.feed_forward_block = feed_forward_block
+#
+#        # norm + dropout per attention
+#        self.norm1 = LayerNormalization()
+#        self.dropout1 = nn.Dropout(dropout)
+
+#        # residual FF
+#        self.residual_ff = ResidualConnection(feed_forward_block, dropout)
+#
+#    def forward(self, x, padding_mask, interaction_mask):
+#
+#        if interaction_mask is not None:
+#            batch_size = interaction_mask.size(0)
+#            h = interaction_mask.size(1)
+#            L = interaction_mask.size(2)
+#            S = interaction_mask.size(3)
+#            interaction_mask = interaction_mask.view(batch_size * h, L, S)
+
+#            attn_out, attn_weights = self.self_attention_block(
+#                x, x, x,
+#                key_padding_mask=padding_mask,
+#                attn_mask=interaction_mask,
+#                average_attn_weights=False
+#            )
+#        else:
+#            attn_out, attn_weights = self.self_attention_block(
+#                x, x, x,
+#                key_padding_mask=padding_mask,
+#                average_attn_weights=False
+#            )
+
+#        # residual attenzione (manuale)
+#        x = x + self.dropout1(attn_out)
+#        x = self.norm1(x)
+#
+#        # residual feed-forward (modulare)
+#        x = self.residual_ff(x)
+
+#        return x, attn_weights
+
+
 # The encoder is made up of several of n **EncoderBlock**
 class Encoder(nn.Module):
     # list of layers, applied one after another, so we give a module list 
