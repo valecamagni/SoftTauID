@@ -1,0 +1,30 @@
+diff --git a/CLUEstering/BindingModules/CMakeLists.txt b/CLUEstering/BindingModules/CMakeLists.txt
+index c555f03..d79051c 100644
+--- a/CLUEstering/BindingModules/CMakeLists.txt
++++ b/CLUEstering/BindingModules/CMakeLists.txt
+@@ -83,14 +83,14 @@ if(OpenMP_CXX_FOUND)
+   add_subdirectory(openmp)
+ endif()
+ 
+-include(CheckLanguage)
+-check_language(CUDA)
+-if(CMAKE_CUDA_COMPILER)
+-  add_subdirectory(cuda)
+-endif()
+-
+-# GPU HIP
+-check_language(HIP)
+-if(CMAKE_HIP_COMPILER)
+-  add_subdirectory(hip)
+-endif()
++#include(CheckLanguage)
++#check_language(CUDA)
++#if(CMAKE_CUDA_COMPILER)
++#  add_subdirectory(cuda)
++#endif()
++#
++## GPU HIP
++#check_language(HIP)
++#if(CMAKE_HIP_COMPILER)
++#  add_subdirectory(hip)
++#endif()
