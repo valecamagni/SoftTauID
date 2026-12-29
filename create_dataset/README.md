@@ -68,7 +68,7 @@ This script produces one HDF5 file per execution, for either the signal or backg
 
 The signal and background datasets are produced by running the script separately. Using the same pT binning and maximum number of jets per bin yields matching populations when both classes have sufficient statistics. Exact signal/background equality is not guaranteed for underpopulated bins.
 
-Parquet files are processed in batches. The selected jets are written into temporary HDF5 chunks, which are merged into the final file and deleted after a successful merge.
+Parquet files are processed in batches. The selected jets are written into temporary HDF5 chunks, which are merged into the final file and deleted after a successful merge. The directories are visited in the supplied order and files are sorted by filename within each directory. This makes the cap selection deterministic for the same input lists; the selected jets can differ from an older run that relied on filesystem glob order. The script now rejects an empty selection rather than creating an empty HDF5 file.
 
 ### Signal
 

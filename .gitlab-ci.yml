@@ -1,0 +1,39 @@
+# Portable CI; no CERN credentials, EOS files, CVMFS or GPU required.
+default:
+  image: python:3.11.9-slim
+
+stages:
+  - validate
+  - test
+
+variables:
+  PYTHONUNBUFFERED: "1"
+  MPLBACKEND: "Agg"
+  OMP_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+validate:
+  stage: validate
+  script:
+    - python -m compileall -q preprocess create_dataset transformer analysis workflow tests
+    - python -m json.tool workflow/config.example.json > /dev/null
+    - python -m json.tool transformer/pretrained/config.json > /dev/null
+    - python -m json.tool analysis/combine/combine_config.json > /dev/null
+    - find environments preprocess workflow -name '*.sh' -print0 | xargs -0 -r -n1 bash -n
+    - python workflow/run.py --config workflow/config.example.json --sample m50 --dry-run
+
+cpu_smoke_tests:
+  stage: test
+  cache:
+    key:
+      files:
+        - tests/requirements-ci.txt
+      prefix: python311-torch251cpu
+    paths:
+      - .cache/pip/
+  script:
+    - python -m pip install -r tests/requirements-ci.txt
+    - python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.5.1+cpu
+    - python -m pip check
+    - python -m unittest discover -s tests -v

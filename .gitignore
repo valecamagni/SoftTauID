@@ -34,3 +34,7 @@ logs/
 
 # Published pretrained model
 !/transformer/pretrained/SoftTauID.pth
+
+# Local workflow configuration and CI package cache
+/workflow/config.local.json
+/.cache/

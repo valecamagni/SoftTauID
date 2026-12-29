@@ -7,7 +7,7 @@
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.5.1-EE4C2C)
 ![CLUEstering](https://img.shields.io/badge/CLUEstering-2.11.0-257C49)
 
-[Overview](#overview) · [Workflow](#workflow) · [Quick start](#quick-start) · [Pretrained model](#pretrained-model) · [Reproducibility](#reproducibility)
+[Overview](#overview) · [Workflow](#workflow) · [Quick start](#quick-start) · [Automation](#automation-and-tests) · [Pretrained model](#pretrained-model) · [Reproducibility](#reproducibility)
 
 ![Soft tau reconstruction strategy: L1 PF candidates are clustered by CLUE and the Soft Tau Transformer predicts tau identification, charge and transverse momentum for each jet.](assets/tau_pipeline.webp)
 
@@ -70,6 +70,9 @@ SoftTauID/
 │   └── pretrained/           # Published weights and model configuration
 ├── analysis/                 # Pair selection and visible-mass analysis
 │   └── combine/              # Statistical templates and datacards
+├── workflow/                 # Configurable scientific workflow
+├── tests/                    # Portable synthetic integration tests
+├── .gitlab-ci.yml            # GitLab CPU validation pipeline
 └── assets/                   # Documentation figures
 ```
 
@@ -146,7 +149,15 @@ The scripts in [create_dataset/](create_dataset/README.md) read the Parquet file
 - `merge_train.py` creates signal and background training files independently, applying per-bin jet-count caps to balance the selected transverse-momentum distribution.
 - `merge_test.py` retains the selected test candidates and preserves the file/event/cluster identifiers used during the physics analysis.
 
-Run the test merge following the directory arguments in the [dataset creation guide](create_dataset/README.md), so the output for this example is:
+Run the test merge in the preprocessing environment:
+
+```bash
+python create_dataset/merge_test.py \
+    --input-dir "$PARQUET_DIR" \
+    --output "$BASE_DIR/hdf5/${sample}_test.h5"
+```
+
+The output for this example is:
 
 ```text
 $BASE_DIR/hdf5/m50_test.h5
@@ -207,6 +218,21 @@ python analysis/combine/create_datacards.py \
 The complete sample set, including the original Minimum Bias selection, is needed for this step. With a working Combine runtime, the generated datacards can be used to calculate expected exclusion limits.
 
 See the [Combine guide](analysis/combine/README.md) for the precise input schema, normalization, shape systematic and limit calculation.
+
+## Automation and tests
+
+The [workflow guide](workflow/README.md) provides a reproducible command-line driver for the existing entry points. Copy the example configuration, fill in your input/output paths and run a dry run from a clean CERN lxplus shell:
+
+```bash
+cp workflow/config.example.json workflow/config.local.json
+python3 workflow/run.py --config workflow/config.local.json --sample m50 --dry-run
+```
+
+The sample workflow runs preprocessing, test dataset creation, pretrained inference and visible-mass analysis in order. Separate stages support training, statistical templates and Combine; they require the appropriate independent or complete sample sets.
+
+The [GitLab CI configuration](.gitlab-ci.yml) runs syntax checks and CPU-only synthetic integration tests, including actual HDF5 creation, loading the distributed model and inference, one short training epoch and export, mass selection and numerical statistical template checks. CI does not need EOS, CVMFS or a GPU and does not reproduce the physics results.
+
+See [workflow/README.md](workflow/README.md) for running the tests locally and for the distinction between software validation and scientific reproduction.
 
 ## Pretrained model
 

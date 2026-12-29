@@ -1,0 +1,52 @@
+{
+  "output_dir": "/path/to/production/softtau_run",
+  "preprocessing_venv": "~/softtau-venv",
+  "sample_config": "preprocess/submission/samples.yaml",
+  "samples": {
+    "m50": {
+      "root_dir": "/path/to/production/ntuples/m50/FP/v151Xv0",
+      "max_files": 1,
+      "include_ele_mu": false
+    }
+  },
+  "model": {
+    "weights": "transformer/pretrained/SoftTauID.pth",
+    "config": "transformer/pretrained/config.json",
+    "device": "auto"
+  },
+  "analysis": {
+    "environment_setup": null,
+    "thr_wp": 0.5,
+    "thr_charge_pos": 0.7,
+    "thr_charge_neg": 0.3,
+    "thr_vz": 1.0,
+    "thr_pair": 18.0,
+    "thr_pt_scout": 19.0,
+    "thr_pt_nn": 28.0
+  },
+  "training": {
+    "signal_dirs": [
+      "/path/to/independent/training/stt_input/m20",
+      "/path/to/independent/training/stt_input/m50"
+    ],
+    "background_dirs": ["/path/to/independent/training/stt_input/MinBias"],
+    "num_bins": 11,
+    "pt_min": 5,
+    "pt_max": 60,
+    "max_jets_per_bin": 35000,
+    "max_const": 16,
+    "balance_var": "pt_reco",
+    "batch_size": 1,
+    "model_config": "transformer/pretrained/config.json",
+    "device": "cuda",
+    "num_workers": 4,
+    "epochs": 200
+  },
+  "statistics": {
+    "input_dir": "/path/to/complete/mass_csv_collection",
+    "config": "analysis/combine/combine_config.json",
+    "masses": [20, 30, 40, 50, 60, 70, 80, 90],
+    "environment_setup": null,
+    "combine_setup": "/path/to/combine_activation.sh"
+  }
+}

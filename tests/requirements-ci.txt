@@ -1,0 +1,10 @@
+# CPU-only portable smoke-test environment, separate from the CERN LCG views.
+numpy==1.26.4
+pandas==2.2.2
+pyarrow==17.0.0
+h5py==3.11.0
+psutil==6.0.0
+tqdm==4.66.1
+PyYAML==6.0.2
+matplotlib==3.8.3
+mplhep==0.3.31
