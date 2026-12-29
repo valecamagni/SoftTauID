@@ -13,3 +13,18 @@ results/
 plots_check/
 data_check/
 
+# Datasets
+*.root
+*.parquet
+*.h5
+*.hdf5
+
+# Model weights
+*.pt
+*.pth
+*.ckpt
+
+# HTCondor generated files
+logs/
+*.log
+/preprocess/submission/jobs.txt
