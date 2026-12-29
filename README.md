@@ -78,7 +78,7 @@ SoftTauID/
 
 ## Input data and computing environment
 
-The starting point is a collection of FastPUPPI performance ntuples (`perfNano_*.root`) with the requisite L1 particle-flow and generator-level branches. The upstream generation and CMSSW processing are separate from SoftTauID. See the [FastPUPPI fork](https://github.com/valecamagni/FastPUPPI/tree/ele_mu) and [production tools](https://github.com/valecamagni/submission) for upstream context.
+The starting point is a collection of FastPUPPI performance ntuples (`perfNano_*.root`) with the requisite L1 particle-flow and generator-level branches. The upstream LHE-to-ROOT generation and CMSSW processing are maintained separately in the [submission production workflow (feature/ci-validation)](https://github.com/valecamagni/submission/tree/feature/ci-validation). Follow its setup, data production and validation guide to generate FPinputs and then FastPUPPI performance ntuples. The [FastPUPPI fork (ele_mu)](https://github.com/valecamagni/FastPUPPI/tree/ele_mu) provides the extended performance ntuple content. SoftTauID starts from those ntuples; its workflow does not submit the upstream CMSSW production.
 
 The tested software environments are based on CERN CVMFS/LCG:
 
@@ -230,7 +230,7 @@ python3 workflow/run.py --config workflow/config.local.json --sample m50 --dry-r
 
 The sample workflow runs preprocessing, test dataset creation, pretrained inference and visible-mass analysis in order. Separate stages support training, statistical templates and Combine; they require the appropriate independent or complete sample sets.
 
-The [GitLab CI configuration](.gitlab-ci.yml) runs syntax checks and CPU-only synthetic integration tests, including actual HDF5 creation, loading the distributed model and inference, one short training epoch and export, mass selection and numerical statistical template checks. CI does not need EOS, CVMFS or a GPU and does not reproduce the physics results.
+The [GitLab CI configuration](.gitlab-ci.yml) runs syntax checks and CPU-only synthetic integration tests, including actual HDF5 creation, loading the distributed model and inference, one short training epoch and export, mass selection and numerical statistical template checks. CI does not need EOS, CVMFS or a GPU and does not reproduce the physics results. The validation and CPU smoke-test jobs passed during the refactoring. See the [CERN GitLab pipeline history](https://gitlab.cern.ch/vcamagni/softtauid/-/pipelines) (project access may be required).
 
 See [workflow/README.md](workflow/README.md) for running the tests locally and for the distinction between software validation and scientific reproduction.
 
@@ -265,7 +265,8 @@ The project preserves the original reconstruction, dataset construction, model a
 | Training dataset construction | Documented; complete dataset generation not repeated |
 | Test dataset creation | Executed with newly produced m50 files |
 | Inference and export | Inference with the existing trained checkpoint; standalone weights exported |
-| Physics analysis | Syntax and synthetic-input checks; full original physics analysis not rerun |
+| Physics analysis and sample workflow | End-to-end ROOT → Parquet → HDF5 → pretrained inference → visible-mass analysis executed on a newly produced m50 sample on lxplus; the full original physics analysis was not rerun |
+| Continuous integration | GitLab syntax validation and portable CPU smoke tests passed |
 | Statistical templates and Combine | Template arrays compared with the original code on synthetic inputs; actual ROOT serialization and full limit calculation not rerun |
 
 The end-to-end reproduction of the published research results requires the original or equivalently generated Monte Carlo samples, consistent normalization and selections, and a compatible software/runtime configuration. The complete statistical workflow has not been re-executed during the refactoring.
