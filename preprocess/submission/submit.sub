@@ -1,0 +1,25 @@
+universe = vanilla
+executable = run.sh
+
+arguments = $(sample) $(input_url) $(output_url) $(pfkey) $(eta) $(const) $(bkg) $(repo) $(venv)
+
+output = logs/$(sample).$(Cluster).$(Process).out
+error  = logs/$(sample).$(Cluster).$(Process).err
+log    = logs/$(Cluster).log
+
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+transfer_output_files = ""
+
+request_cpus = 1
+request_memory = 4 GB
+request_disk = 2 GB
+
++JobFlavour = "workday"
++JobBatchName = "SoftTauID preprocessing"
+
+requirements = (OpSysAndVer == "AlmaLinux9")
+
+on_exit_hold = (ExitCode != 0)
+
+queue sample,input_url,output_url,pfkey,eta,const,bkg,repo,venv from jobs.txt

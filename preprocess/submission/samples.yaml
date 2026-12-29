@@ -1,0 +1,138 @@
+# Common preprocessing parameters
+defaults:
+  PF_key: L1PFCands
+  eta_cut: 2.4
+  nconst: 16
+
+samples:
+
+  # Signal
+  m20:
+    input_dir: /eos/home-v/vcamagni/SoftTauTrigger/FP_all/m20/FP/v151Xv0
+    output_dir: /eos/home-v/vcamagni/SoftTauTrigger/ID_input_all/m20
+    background: false
+
+  m30:
+    input_dir: /eos/home-v/vcamagni/SoftTauTrigger/FP_all/m30/FP/v151Xv0
+    output_dir: /eos/home-v/vcamagni/SoftTauTrigger/ID_input_all/m30
+    background: false
+
+  m40:
+    input_dir: /eos/home-v/vcamagni/SoftTauTrigger/FP_all/m40/FP/v151Xv0
+    output_dir: /eos/home-v/vcamagni/SoftTauTrigger/ID_input_all/m40
+    background: false
+
+  m50:
+    input_dir: /eos/home-v/vcamagni/SoftTauTrigger/FP_all/m50/FP/v151Xv0
+    output_dir: /eos/home-v/vcamagni/SoftTauTrigger/ID_input_all/m50
+    background: false
+
+  m50_test:
+    input_dir: /eos/home-v/vcamagni/test_m50_100/ntuples/m50/FP/v151Xv0
+    output_dir: /eos/home-v/vcamagni/test_m50_100/stt_input/m50/
+    background: false
+
+  m60:
+    input_dir: /eos/home-v/vcamagni/SoftTauTrigger/FP_all/m60/FP/v151Xv0
+    output_dir: /eos/home-v/vcamagni/SoftTauTrigger/ID_input_all/m60
+    background: false
+
+  m70:
+    input_dir: /eos/home-v/vcamagni/SoftTauTrigger/FP_all/m70/FP/v151Xv0
+    output_dir: /eos/home-v/vcamagni/SoftTauTrigger/ID_input_all/m70
+    background: false
+
+  m80:
+    input_dir: /eos/home-v/vcamagni/SoftTauTrigger/FP_all/m80/FP/v151Xv0
+    output_dir: /eos/home-v/vcamagni/SoftTauTrigger/ID_input_all/m80
+    background: false
+
+  m90:
+    input_dir: /eos/home-v/vcamagni/SoftTauTrigger/FP_all/m90/FP/v151Xv0
+    output_dir: /eos/home-v/vcamagni/SoftTauTrigger/ID_input_all/m90
+    background: false
+
+  # Drell-Yan to tau pairs
+  DYToTauTau_M-10To50_TuneCP5_14TeV-pythia8:
+    input_dir: /eos/home-v/vcamagni/SoftTauTrigger/FP_all/DYToTauTau_M-10To50_TuneCP5_14TeV-pythia8/FP/v151Xv0/test
+    output_dir: /eos/home-v/vcamagni/SoftTauTrigger/ID_input_all/DYToTauTau_M-10To50_TuneCP5_14TeV-pythia8/test
+    background: false
+
+  DYToTauTau_M-50_TuneCP5_14TeV-pythia8:
+    input_dir: /eos/home-v/vcamagni/SoftTauTrigger/FP_all/DYToTauTau_M-50_TuneCP5_14TeV-pythia8/FP/v151Xv0/test
+    output_dir: /eos/home-v/vcamagni/SoftTauTrigger/ID_input_all/DYToTauTau_M-50_TuneCP5_14TeV-pythia8/test
+    background: false
+
+  # Inclusive Drell-Yan
+  DYToLL_M50_PU200:
+    input_dir: /eos/home-v/vcamagni/SoftTauTrigger/FP_all/DYToLL_M50_PU200/FP/v151Xv0
+    output_dir: /eos/home-v/vcamagni/SoftTauTrigger/ID_input_all/DYToLL_M50_PU200
+    background: false
+    
+  # QCD
+  QCD_Pt20To30_PU200:
+    input_dir: /eos/home-v/vcamagni/SoftTauTrigger/FP_all/QCD_Pt20To30_PU200/FP/v151Xv0/test
+    output_dir: /eos/home-v/vcamagni/SoftTauTrigger/ID_input_all/QCD_Pt20To30_PU200/test
+    background: true
+
+  QCD_Pt30To50_PU200:
+    input_dir: /eos/home-v/vcamagni/SoftTauTrigger/FP_all/QCD_Pt30To50_PU200/FP/v151Xv0/test
+    output_dir: /eos/home-v/vcamagni/SoftTauTrigger/ID_input_all/QCD_Pt30To50_PU200/test
+    background: true
+
+  QCD_Pt50To80_PU200:
+    input_dir: /eos/home-v/vcamagni/SoftTauTrigger/FP_all/QCD_Pt50To80_PU200/FP/v151Xv0/test
+    output_dir: /eos/home-v/vcamagni/SoftTauTrigger/ID_input_all/QCD_Pt50To80_PU200/test
+    background: true
+
+  QCD_Pt80To120_PU200:
+    input_dir: /eos/home-v/vcamagni/SoftTauTrigger/FP_all/QCD_Pt80To120_PU200/FP/v151Xv0/test
+    output_dir: /eos/home-v/vcamagni/SoftTauTrigger/ID_input_all/QCD_Pt80To120_PU200/test
+    background: true
+
+  QCD_Pt120To170_PU200:
+    input_dir: /eos/home-v/vcamagni/SoftTauTrigger/FP_all/QCD_Pt120To170_PU200/FP/v151Xv0/test
+    output_dir: /eos/home-v/vcamagni/SoftTauTrigger/ID_input_all/QCD_Pt120To170_PU200/test
+    background: true
+
+  QCD_Pt170To300_PU200:
+    input_dir: /eos/home-v/vcamagni/SoftTauTrigger/FP_all/QCD_Pt170To300_PU200/FP/v151Xv0/test
+    output_dir: /eos/home-v/vcamagni/SoftTauTrigger/ID_input_all/QCD_Pt170To300_PU200/test
+    background: true
+
+  QCD_Pt300To470_PU200:
+    input_dir: /eos/home-v/vcamagni/SoftTauTrigger/FP_all/QCD_Pt300To470_PU200/FP/v151Xv0/test
+    output_dir: /eos/home-v/vcamagni/SoftTauTrigger/ID_input_all/QCD_Pt300To470_PU200/test
+    background: true
+
+  QCD_Pt470To600_PU200:
+    input_dir: /eos/home-v/vcamagni/SoftTauTrigger/FP_all/QCD_Pt470To600_PU200/FP/v151Xv0/test
+    output_dir: /eos/home-v/vcamagni/SoftTauTrigger/ID_input_all/QCD_Pt470To600_PU200/test
+    background: true
+
+  QCD_Pt600ToInf_PU200:
+    input_dir: /eos/home-v/vcamagni/SoftTauTrigger/FP_all/QCD_Pt600ToInf_PU200/FP/v151Xv0/test
+    output_dir: /eos/home-v/vcamagni/SoftTauTrigger/ID_input_all/QCD_Pt600ToInf_PU200/test
+    background: true
+
+  # Minimum bias
+  MinBias_TuneCP5_14TeV-pythia8:
+    input_dir: /eos/home-v/vcamagni/SoftTauTrigger/FP_all/MinBias_TuneCP5_14TeV-pythia8/FP/v151Xv0/test
+    output_dir: /eos/home-v/vcamagni/SoftTauTrigger/ID_input_all/MinBias_TuneCP5_14TeV-pythia8/test
+    background: true
+
+  # Top quark pairs
+  TT_PU200:
+    input_dir: /eos/home-v/vcamagni/SoftTauTrigger/FP_all/TT_PU200/FP/v151Xv0/test
+    output_dir: /eos/home-v/vcamagni/SoftTauTrigger/ID_input_all/TT_PU200/test
+    background: false
+
+  TTTo2L2Nu_TuneCP5_14TeV:
+    input_dir: /eos/home-v/vcamagni/SoftTauTrigger/FP_all/TTTo2L2Nu_TuneCP5_14TeV/FP/v151Xv0/test
+    output_dir: /eos/home-v/vcamagni/SoftTauTrigger/ID_input_all/TTTo2L2Nu_TuneCP5_14TeV/test
+    background: false
+
+  TTToSemileptonic_PU200:
+    input_dir: /eos/home-v/vcamagni/SoftTauTrigger/FP_all/TTToSemileptonic_PU200/FP/v151Xv0/test
+    output_dir: /eos/home-v/vcamagni/SoftTauTrigger/ID_input_all/TTToSemileptonic_PU200/test
+    background: false
