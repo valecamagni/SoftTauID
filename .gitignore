@@ -28,3 +28,6 @@ data_check/
 logs/
 *.log
 /preprocess/submission/jobs.txt
+
+# Local exploratory data analysis
+/EDA/
