@@ -41,9 +41,20 @@ def sha256(p):
 
 
 def git_revision():
-    result = subprocess.run(["git", "rev-parse", "HEAD"], cwd=REPO,
-                            text=True, capture_output=True)
-    return result.stdout.strip() if result.returncode == 0 else None
+    ci_commit = os.environ.get("CI_COMMIT_SHA")
+    if ci_commit:
+        return ci_commit
+
+    try:
+        result = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=REPO,
+            text=True,
+            capture_output=True,
+        )
+        return result.stdout.strip() if result.returncode == 0 else None
+    except FileNotFoundError:
+        return None
 
 
 class Runner:
