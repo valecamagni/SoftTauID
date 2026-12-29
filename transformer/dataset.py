@@ -209,6 +209,93 @@ class JetDatasetHDF5_LT(Dataset):
     
 
 
+class JetDatasetHDF5ChunkedEleMu(Dataset):
+    def __init__(self, hdf5_path, chunk_size=10000):
+        self.file = h5py.File(hdf5_path, 'r')
+
+        self.features = self.file['features']
+        self.labels = self.file['labels']
+        self.jet_pt = self.file['jet_pt']
+        self.jet_eta = self.file['jet_eta']
+        self.jet_phi = self.file['jet_phi']
+        self.jet_mass = self.file['jet_mass']
+        self.genjet_pt = self.file['genjet_pt']
+        self.genjet_eta = self.file['genjet_eta']
+        self.genjet_phi = self.file['genjet_phi']
+        self.genjet_mass = self.file['genjet_mass']
+        self.file_id = self.file['file_id']
+        self.event_id = self.file['event_id']
+        self.cluster_ids = self.file['cluster_ids']
+        self.genjet_status = self.file['genjet_status']
+        self.genvtx = self.file['genVtx']
+        self.genjet_charge = self.file['genjet_charge']
+
+        self.chunk_size = chunk_size
+        self.n_samples = self.features.shape[0]
+        self.n_chunks = math.ceil(self.n_samples / chunk_size)
+
+    def __len__(self):
+        return self.n_chunks
+
+    def __getitem__(self, idx):
+        start = idx * self.chunk_size
+        end = min(start + self.chunk_size, self.n_samples)
+
+        features = torch.from_numpy(
+            self.features[start:end]
+        ).float()
+
+        return {
+            'features': features,
+            'labels': torch.from_numpy(
+                self.labels[start:end]
+            ).long(),
+            'jet_pt': torch.from_numpy(
+                self.jet_pt[start:end]
+            ).float(),
+            'jet_eta': torch.from_numpy(
+                self.jet_eta[start:end]
+            ).float(),
+            'jet_phi': torch.from_numpy(
+                self.jet_phi[start:end]
+            ).float(),
+            'jet_mass': torch.from_numpy(
+                self.jet_mass[start:end]
+            ).float(),
+            'genjet_pt': torch.from_numpy(
+                self.genjet_pt[start:end]
+            ).float(),
+            'genjet_eta': torch.from_numpy(
+                self.genjet_eta[start:end]
+            ).float(),
+            'genjet_phi': torch.from_numpy(
+                self.genjet_phi[start:end]
+            ).float(),
+            'genjet_mass': torch.from_numpy(
+                self.genjet_mass[start:end]
+            ).float(),
+            'file_id': torch.from_numpy(
+                self.file_id[start:end]
+            ).long(),
+            'event_id': torch.from_numpy(
+                self.event_id[start:end]
+            ).long(),
+            'cluster_ids': torch.from_numpy(
+                self.cluster_ids[start:end]
+            ).long(),
+            'genjet_status': torch.from_numpy(
+                self.genjet_status[start:end]
+            ).long(),
+            'genvtx': torch.from_numpy(
+                self.genvtx[start:end]
+            ).float(),
+            'genjet_charge': torch.from_numpy(
+                self.genjet_charge[start:end]
+            ).long(),
+        }
+
+
+
 
 class JetDatasetHDF5_LT_Test(Dataset):
     def __init__(self, hdf5_path):
