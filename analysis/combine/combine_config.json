@@ -1,0 +1,41 @@
+{
+  "luminosity_fb": 400.0,
+  "event_score_threshold": 0.949749,
+  "bin_width_gev": 5.0,
+  "global_mass_max_gev": 180.0,
+  "minbias_smoothing_bins": 5,
+  "signal_cross_section_pb": 100.0,
+  "signal_file_pattern": "Mass_ScoutPFTaus_noelemu_m{mass}.csv",
+  "signal_mass_points": {
+    "20": 114734,
+    "30": 96759,
+    "40": 85508,
+    "50": 76816,
+    "60": 70830,
+    "70": 90413,
+    "80": 85026,
+    "90": 80700
+  },
+  "backgrounds": {
+    "minbias": {
+      "file": "Mass_ScoutPFTaus_noelemu_MinBias_charge.csv",
+      "sigma_pb": 402264921.6,
+      "N_gen": 999120
+    },
+    "dy_low": {
+      "file": "Mass_ScoutPFTaus_noelemu_DYToTauTau_M-10To50_TuneCP5_14TeV-pythia8.csv",
+      "sigma_pb": 882.6,
+      "N_gen": 103636
+    },
+    "dy_high": {
+      "file": "Mass_ScoutPFTaus_noelemu_DYToTauTau_M-50_TuneCP5_14TeV-pythia8.csv",
+      "sigma_pb": 913.8,
+      "N_gen": 95323
+    },
+    "ttbar": {
+      "file": "Mass_ScoutPFTaus_noelemu_TT_PU200.csv",
+      "sigma_pb": 814.5,
+      "N_gen": 299000
+    }
+  }
+}
