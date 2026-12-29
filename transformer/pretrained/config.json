@@ -1,0 +1,24 @@
+{
+    "num_heads": 8,
+    "num_layers": 1,
+    "embed_dim": [
+        128,
+        512,
+        128
+    ],
+    "feature_size": 10,
+    "num_classes": 1,
+    "batch_size": 516,
+    "epochs": 200,
+    "RL_patience": 10,
+    "ES_patience": 15,
+    "max_seq_len": 16,
+    "SEED": 42,
+    "learning_rate": 0.0001,
+    "lambda_cls": 10.0,
+    "lambda_reg_pt": 0.01,
+    "lambda_charge": 1.0,
+    "pooling_type": "attention",
+    "dropout": 0.1,
+    "d_ff": 512
+}

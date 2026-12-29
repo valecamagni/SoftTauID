@@ -31,3 +31,6 @@ logs/
 
 # Local exploratory data analysis
 /EDA/
+
+# Published pretrained model
+!/transformer/pretrained/SoftTauID.pth
